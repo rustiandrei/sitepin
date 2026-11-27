@@ -3,31 +3,202 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Support — SitePin: Punch List &amp; Audit</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; max-width: 740px; margin: 0 auto; padding: 40px 20px; line-height: 1.65; background: #f6f5f0; color: #161b22; }
-    @media (prefers-color-scheme: dark) { body { background: #101419; color: #eceff4; } .card { background: #1b222c !important; border-color: #2c3544 !important; } }
-    .badge { display: inline-block; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; font-weight: 700; color: #df5b0a; background: rgba(223,91,10,0.12); padding: 4px 10px; border-radius: 999px; }
-    .card { background: #ffffff; border: 1px solid #e2e0d8; border-radius: 16px; padding: 28px; margin-top: 20px; }
-    h1 { margin: 12px 0 6px; font-size: 28px; }
-    h2 { margin-top: 24px; font-size: 18px; }
-  </style>
+  <title>Support &amp; FAQ — SitePin: Punch List &amp; Audit</title>
+  <meta name="description" content="Help Center, Quick-Start Workflow, Purchase Restoration, and Frequently Asked Questions for SitePin: Punch List & Audit on iPhone and iPad.">
+  <link rel="canonical" href="https://rustiandrei.github.io/sitepin/support.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:title" content="Support & FAQ — SitePin: Punch List & Audit">
+  <meta property="og:description" content="Quick-start guides, offline field tips, subscription management, and direct support for SitePin on iPhone & iPad.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rustiandrei.github.io/sitepin/support.html">
+  <meta property="og:image" content="https://rustiandrei.github.io/sitepin/assets/app-icon-light.png">
+  <script>
+    (function(){try{var t=localStorage.getItem("sitepin-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <span class="badge">SITEPIN · SUPPORT CENTER</span>
-  <h1>SitePin Help &amp; Support</h1>
-  <p>Fast offline punch lists, snagging, site audits, and trade-split PDF reports for iPhone &amp; iPad.</p>
-  <div class="card">
-    <h2>Quick Workflow</h2>
-    <p><strong>1. Rapid Walk:</strong> Open any project and tap <em>Rapid Walk</em>. SitePin remembers your active Zone and Trade across consecutive items so you can snap, annotate, dictate, and tap <em>Save &amp; Next</em> in seconds.</p>
-    <p><strong>2. Trade-Split PDFs:</strong> Tap <em>PDF Report</em> to preview your report, sign on glass, and share either a Master Report or a single-trade PDF package (e.g. Electrical Only) via Mail, Messages, WhatsApp, or AirDrop. Signatures apply to the report scope and evidence reviewed at signing.</p>
-    <p><strong>3. Project Transfer:</strong> With SitePin Pro, choose <em>PDF Report &rarr; Backup .sitepin</em> on your original device. On the receiving device, choose <em>Import .sitepin Archive</em> from the Projects menu.</p>
-    <h2>Restore Purchases &amp; Subscriptions</h2>
-    <p>To restore a Pro license, connect to the App Store with the Apple Account used for the original purchase, then open <strong>SitePin &rarr; Settings &rarr; Restore Purchases</strong>. Manage subscriptions in <strong>iOS Settings &rarr; [Your Name] &rarr; Subscriptions</strong>.</p>
-    <h2>Contact Support</h2>
-    <p>Questions, bug reports, or feature requests? Email us directly at <a href="mailto:rustiandrei@outlook.com" style="color:#df5b0a;font-weight:600;">rustiandrei@outlook.com</a>. We typically respond within 1&ndash;2 business days.</p>
-    <p style="margin-top:20px;font-size:14px;opacity:0.8;"><a href="privacy.html" style="color:inherit;">Privacy Policy</a> &middot; <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" style="color:inherit;">Apple Standard EULA</a></p>
-  </div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-icon brand-icon-light" src="assets/app-icon-light.png" width="36" height="36" alt="SitePin icon">
+        <img class="brand-icon brand-icon-dark" src="assets/app-icon-dark.png" width="36" height="36" alt="SitePin icon">
+        <span>SitePin</span>
+        <span class="brand-tag">SUPPORT</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#screenshots">Screenshots</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="support.html" aria-current="page">Support &amp; FAQ</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container-narrow">
+    <section class="page-hero">
+      <span class="eyebrow"><span class="eyebrow-dot"></span>SITEPIN · HELP &amp; SUPPORT CENTER</span>
+      <h1>SitePin Help &amp; FAQ</h1>
+      <p class="page-meta">Fast offline punch lists, snagging, vector photo markups, floorplan pins, and trade-split PDF reports for iPhone &amp; iPad (v1.0).</p>
+    </section>
+
+    <section aria-labelledby="quickstart-heading">
+      <h2 id="quickstart-heading" style="font-size: 22px; margin-bottom: 16px;">4-Step Field Quick-Start</h2>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">STEP 01</span>
+          <h3>Create or Select a Site Project</h3>
+          <p>Tap <strong>+ New</strong> on the Projects tab and choose from 5 built-in industry templates (<em>Construction Punch List</em>, <em>New-Build Snagging</em>, <em>Architectural Field Report</em>, <em>Safety / HSE Audit</em>, or <em>Property Turnover</em>), or explore the preloaded <em>Riverside Loft Remodel</em> sample walkthrough.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">STEP 02</span>
+          <h3>5-Second Rapid Walk Capture</h3>
+          <p>Open any project and tap <strong>Rapid Walk</strong>. SitePin remembers your active <strong>Zone/Room</strong> and <strong>Trade</strong> across consecutive items—snap uncropped photos, draw vector arrows or callouts, tap <strong>Dictate</strong> for hands-free notes, and tap <strong>Save &amp; Next</strong>.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">STEP 03</span>
+          <h3>Drop Numbered Floorplan Pins</h3>
+          <p>Import any architectural sheet, PDF screenshot, or room sketch via a zone’s menu (<strong>••• &rarr; Floorplan</strong>). Inside any issue, tap the map button to place its exact numbered <code>#001</code> pin onto the drawing.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">STEP 04</span>
+          <h3>Sign on Glass &amp; Share Trade Splits</h3>
+          <p>Tap <strong>PDF Report</strong> to preview your formatted report, capture <strong>Inspector</strong> and <strong>Client/Superintendent</strong> signatures on glass, and share either a Master Report or single-trade PDF package via Mail, Messages, WhatsApp, or AirDrop.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-heading" style="margin-bottom: 40px;">
+      <h2 id="faq-heading" style="font-size: 22px; margin-bottom: 16px;">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span>Does SitePin work completely offline in basements and rural job sites?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-answer">
+            <p>Yes. Creating projects, capturing photos, drawing vector markups, placing floorplan pins, dictating notes (where on-device speech recognition is supported), signing reports, and exporting Master or Trade-Split PDFs all run 100% locally in Airplane Mode with zero account required.</p>
+            <p>An internet connection is only needed when purchasing or restoring SitePin Pro through the Apple App Store.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Why are my inspection photos never square-cropped or blurry?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-answer">
+            <p>Unlike legacy punch list apps that force 1:1 square crops and bake blurry raster strokes onto low-resolution thumbnails, SitePin preserves your original photo aspect ratio up to 2400px and stores arrows, circles, boxes, and <code>#001</code> callout badges as non-destructive vector layers you can reopen, edit, or undo anytime.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How do I transfer a project between my iPhone and iPad?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-answer">
+            <p>With <strong>SitePin Pro</strong>, open your project and choose <strong>PDF Report &rarr; Backup .sitepin</strong> to AirDrop or save a self-contained <code>.sitepin.json</code> archive containing every zone, issue, high-res photo, vector markup, floorplan, and signature. On your receiving iPhone or iPad, tap <strong>••• &rarr; Import .sitepin Archive</strong> on the Projects tab.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How do on-screen signatures protect against post-signing edits?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-answer">
+            <p>When an Inspector or Client signs a report on screen, SitePin computes a cryptographic SHA-256 digest covering the exact report scope, issue descriptions, pin coordinates, and photo evidence reviewed at signing. If an issue is modified afterward or a different trade scope is selected, the report automatically shows <em>Pending Signature</em> until re-certified.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How do I restore my SitePin Pro purchase on a new iPhone or iPad?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-answer">
+            <p>Ensure your device is signed into the same Apple Account used for the original purchase, then open <strong>SitePin &rarr; Settings &rarr; Restore Purchases</strong> (also available directly on the Upgrade screen). Annual and Lifetime licenses also support Apple Family Sharing.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How do I manage or cancel an active subscription?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-answer">
+            <p>All billing is handled directly by Apple. Open <strong>iOS Settings &rarr; [Your Name] &rarr; Subscriptions &rarr; SitePin</strong>, or tap <strong>Settings &rarr; Manage Subscription</strong> inside SitePin to switch plans or cancel renewal at any time.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Can I switch between “Punch List” (US/CA) and “Snag List” (UK/AU/IE) terminology?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-answer">
+            <p>Yes. SitePin automatically detects regional defaults during onboarding, and you can toggle <strong>Use ‘Snag List’ Terminology (UK/AU)</strong> as well as your default estimate currency (<code>USD</code>, <code>GBP</code>, <code>EUR</code>, <code>AUD</code>, <code>CAD</code>, <code>JPY</code>, <code>CHF</code>, <code>RON</code>) anytime in <strong>Settings</strong>.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>What is included in the Free Starter tier vs. SitePin Pro?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-answer">
+            <p><strong>Free Starter</strong> includes full exploration of the interactive Sample Project, 1 active custom site project (up to 15 punch items), full-aspect vector photo markup, and 1 complete Master PDF export.</p>
+            <p><strong>SitePin Pro</strong> unlocks unlimited projects and items, unlimited PDF exports, 1-tap Subcontractor Trade-Split PDFs, custom company logo header branding, custom reusable templates, floorplan pin maps on user projects, Excel-ready CSV exports, and portable <code>.sitepin</code> archives.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="contact-heading">
+      <span class="eyebrow">DIRECT DEVELOPER SUPPORT</span>
+      <h2 id="contact-heading" style="font-size: 22px; margin: 12px 0 8px;">Need Direct Assistance?</h2>
+      <p style="color: var(--ink-secondary); margin: 0 0 18px;">Questions, bug reports, or workflow suggestions from the job site? Email Andrei Rusti directly at <a href="mailto:rustiandrei@outlook.com"><strong>rustiandrei@outlook.com</strong></a>. We typically respond within 1&ndash;2 business days.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="mailto:rustiandrei@outlook.com?subject=SitePin%20Support%20Request">Email rustiandrei@outlook.com</a>
+        <a class="btn btn-secondary" href="privacy.html">Read Privacy Policy</a>
+        <a class="btn btn-subtle" href="index.html">Back to Overview</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <strong>SitePin: Punch List &amp; Audit</strong> &middot; &copy; 2026 Andrei Rusti. Built natively for iPhone &amp; iPad.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="support.html" aria-current="page">Support &amp; FAQ</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>
+        <a href="mailto:rustiandrei@outlook.com">rustiandrei@outlook.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
 </body>
 </html>

@@ -3,31 +3,589 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SitePin: Punch List &amp; Audit</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; max-width: 740px; margin: 0 auto; padding: 48px 20px; line-height: 1.65; background: #f6f5f0; color: #161b22; }
-    @media (prefers-color-scheme: dark) { body { background: #101419; color: #eceff4; } .card { background: #1b222c !important; border-color: #2c3544 !important; } }
-    .badge { display: inline-block; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; font-weight: 700; color: #df5b0a; background: rgba(223,91,10,0.12); padding: 4px 10px; border-radius: 999px; }
-    .card { background: #ffffff; border: 1px solid #e2e0d8; border-radius: 16px; padding: 28px; margin-top: 20px; }
-    h1 { margin: 12px 0 6px; font-size: 30px; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-    .btn { display: inline-block; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 15px; }
-    .btn-primary { background: #df5b0a; color: #ffffff; }
-    .btn-secondary { background: rgba(223,91,10,0.12); color: #df5b0a; }
-  </style>
+  <title>SitePin: Punch List &amp; Audit — Offline Snagging &amp; Trade-Split PDF Reports for iPhone &amp; iPad</title>
+  <meta name="description" content="Walk the job site once and export crystal-clear Master & Subcontractor Trade-Split PDF reports before you reach your truck. 100% offline punch lists, snagging, vector photo markups, and floorplan pins for iPhone & iPad.">
+  <link rel="canonical" href="https://rustiandrei.github.io/sitepin/">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:title" content="SitePin: Punch List & Audit — Walk Once, Export Before Your Truck">
+  <meta property="og:description" content="100% offline construction punch lists, snagging, uncropped vector photo markups, floorplan pin maps, and 1-tap subcontractor trade-split PDF reports for iPhone & iPad.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rustiandrei.github.io/sitepin/">
+  <meta property="og:image" content="https://rustiandrei.github.io/sitepin/assets/iphone-01-walk.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SitePin: Punch List & Audit (iPhone & iPad)">
+  <meta name="twitter:description" content="Offline construction punch lists, snagging, vector photo markups, floorplan pins & 1-tap trade-split PDFs.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SitePin: Punch List & Audit",
+    "operatingSystem": "iOS 18.0+, iPadOS 18.0+",
+    "applicationCategory": "BusinessApplication",
+    "description": "Offline-first construction punch lists, snagging, vector photo markups, floorplan pins, and 1-tap subcontractor trade-split PDF reports for iPhone and iPad.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Andrei Rusti"
+    }
+  }
+  </script>
+  <script>
+    (function(){try{var t=localStorage.getItem("sitepin-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <span class="badge">SITEPIN · iPHONE &amp; iPAD</span>
-  <h1>SitePin: Punch List &amp; Audit</h1>
-  <p>Offline-first construction punch lists, snagging, vector photo markups, floorplan pins, and 1-tap subcontractor trade-split PDF reports—with zero account required.</p>
-  <div class="card">
-    <p>Walk the job site once, pin issues directly on floorplans, draw crisp arrows and numbered callouts without cropping photos, capture Inspector and Client signatures on glass, and share clean PDF packages to every trade.</p>
-    <div class="links">
-      <a class="btn btn-primary" href="support.html">Support &amp; FAQ</a>
-      <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
-      <a class="btn btn-secondary" href="mailto:rustiandrei@outlook.com">Email Support</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-current="page">
+        <img class="brand-icon brand-icon-light" src="assets/app-icon-light.png" width="36" height="36" alt="SitePin icon">
+        <img class="brand-icon brand-icon-dark" src="assets/app-icon-dark.png" width="36" height="36" alt="SitePin icon">
+        <span>SitePin</span>
+        <span class="brand-tag">iOS &amp; iPadOS</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#interactive-demo">Interactive Split</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#templates">Templates</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="support.html">Support &amp; FAQ</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
     </div>
-  </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>SITEPIN v1.0 &middot; iPHONE &amp; iPAD &middot; 100% OFFLINE</span>
+            <h1>Walk the Site Once.<br>Export Before Your Truck.</h1>
+            <p class="hero-lead">Stop spending two hours at night pasting Camera Roll photos into spreadsheets. Capture construction punch lists, snagging items, full-aspect vector markups, and floorplan pins offline—then send 1-tap Subcontractor Trade-Split PDFs on site.</p>
+
+            <div class="btn-row">
+              <a class="btn btn-primary" href="#interactive-demo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                Try Live Trade-Split Demo
+              </a>
+              <a class="btn btn-secondary" href="#screenshots">Explore App Screenshots</a>
+              <a class="btn btn-subtle" href="support.html">Support &amp; FAQ</a>
+            </div>
+
+            <div class="trust-pills" aria-label="Core architectural guarantees">
+              <span class="trust-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Zero Account Required
+              </span>
+              <span class="trust-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Works in Concrete Basements
+              </span>
+              <span class="trust-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Zero Analytics or Cloud Tracking
+              </span>
+              <span class="trust-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Universal iOS &amp; iPadOS 18+
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-stage" aria-label="SitePin iPhone interface preview">
+            <button class="stage-card" type="button" data-zoom-src="assets/iphone-01-walk.jpg" data-zoom-caption="Project Workspace — Zones, Severity Filters & Vector Evidence">
+              <img src="assets/iphone-01-walk.jpg" width="542" height="1180" alt="SitePin Project Workspace showing Riverside Loft Remodel punch list items with vector markups">
+            </button>
+            <button class="stage-card" type="button" data-zoom-src="assets/iphone-02-pdf.jpg" data-zoom-caption="Live PDF Report Preview — Master & 1-Tap Trade Splits with On-Glass Signatures">
+              <img src="assets/iphone-02-pdf.jpg" width="542" height="1180" alt="SitePin Export and Sign-Off screen showing live PDF report preview and trade-split filters">
+            </button>
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <div class="metric-value">5 sec</div>
+            <div class="metric-label">Rapid Walk capture with locked Room &amp; Trade</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-value">2400px</div>
+            <div class="metric-label">Uncropped photos with editable vector layers</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-value">1-Tap</div>
+            <div class="metric-label">Subcontractor PDFs (Electrical, Plumbing, HVAC…)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-value">SHA-256</div>
+            <div class="metric-label">Scope-bound Inspector &amp; Client digital sign-off</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TRADE-SPLIT DEMO -->
+    <section class="section" id="interactive-demo">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>INTERACTIVE REPORT WORKBENCH</span>
+          <h2>One Walkthrough. Clean Work Packages for Every Trade.</h2>
+          <p>Click any trade filter below to see how SitePin slices a single site walk into dedicated subcontractor PDFs—complete with floorplan pin maps and scope-bound sign-off.</p>
+        </div>
+
+        <div class="split-workbench">
+          <div class="split-controls">
+            <div class="filter-pills" role="group" aria-label="Filter sample report by trade">
+              <button class="pill-btn" type="button" data-trade-filter="all" aria-pressed="true">Master Report (All Trades)</button>
+              <button class="pill-btn" type="button" data-trade-filter="electrical" aria-pressed="false">&#9889; Electrical Only</button>
+              <button class="pill-btn" type="button" data-trade-filter="carpentry" aria-pressed="false">&#128296; Carpentry Only</button>
+              <button class="pill-btn" type="button" data-trade-filter="tile" aria-pressed="false">&#9638; Tile &amp; Floor Only</button>
+              <button class="pill-btn" type="button" data-trade-filter="hvac" aria-pressed="false">&#10052; HVAC Only</button>
+            </div>
+            <label class="toggle-check" for="sim-include-verified">
+              <input type="checkbox" id="sim-include-verified" checked>
+              <span>Include Verified / Closed Items</span>
+            </label>
+          </div>
+
+          <div class="pdf-sheet" aria-live="polite">
+            <div class="pdf-banner">
+              <div>
+                <div class="pdf-banner-kicker" id="sim-banner-kicker">MERCER FIELD ARCHITECTURE &middot; MASTER EXECUTIVE PUNCH LIST</div>
+                <div class="pdf-banner-title">Riverside Loft Remodel &mdash; Unit 4B</div>
+                <div class="pdf-banner-meta">Code: RL-204 &middot; Site: 420 Riverfront Pkwy, Suite 4B &middot; Inspector: Alex Mercer, AIA</div>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 11px; background: rgba(255,255,255,0.12); padding: 6px 10px; border-radius: 6px;">
+                PDFKit Vector Output
+              </div>
+            </div>
+
+            <div class="pdf-kpis">
+              <div class="pdf-kpi">
+                <div class="pdf-kpi-label">TOTAL ITEMS</div>
+                <div class="pdf-kpi-val" id="sim-kpi-total">4</div>
+              </div>
+              <div class="pdf-kpi">
+                <div class="pdf-kpi-label">OPEN / ACTION</div>
+                <div class="pdf-kpi-val" id="sim-kpi-open" style="color: #b54000;">3</div>
+              </div>
+              <div class="pdf-kpi">
+                <div class="pdf-kpi-label">CRITICAL OPEN</div>
+                <div class="pdf-kpi-val" id="sim-kpi-critical" style="color: #b81d24;">1</div>
+              </div>
+              <div class="pdf-kpi">
+                <div class="pdf-kpi-label">VERIFIED</div>
+                <div class="pdf-kpi-val" id="sim-kpi-verified" style="color: #096a3e;">25% (1)</div>
+              </div>
+            </div>
+
+            <div class="pdf-body-grid">
+              <div class="cad-map" aria-label="Annotated architectural floorplan sheet A-104">
+                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; font-weight:700; color:#475569;">
+                  <span>LEVEL 4 &mdash; FLOORPLAN PIN MAP</span>
+                  <span>SHEET A-104</span>
+                </div>
+                <div class="cad-walls">
+                  <div class="cad-room-divider"></div>
+                  <div class="cad-room-horiz"></div>
+                  <span class="cad-label" style="left: 10%; top: 52%;">KITCHEN &amp; ISLAND</span>
+                  <span class="cad-label" style="left: 61%; top: 14%;">EN-SUITE BATH</span>
+                  <span class="cad-label" style="left: 16%; bottom: 10%;">OPEN LIVING LOFT</span>
+
+                  <span class="cad-pin pin-critical" data-pin-trade="electrical" style="left: 34%; top: 42%;">#001</span>
+                  <span class="cad-pin pin-major" data-pin-trade="carpentry" style="left: 20%; top: 22%;">#002</span>
+                  <span class="cad-pin pin-major" data-pin-trade="tile" style="left: 78%; top: 36%;">#003</span>
+                </div>
+                <div style="font-size:11px; color:#526071;">Pins highlight automatically to match the exported subcontractor package.</div>
+              </div>
+
+              <div class="pdf-issues-list">
+                <div class="pdf-issue-row sev-critical" data-issue-card data-trade="electrical" data-status="open" data-severity="critical">
+                  <div class="pdf-issue-top">
+                    <span class="pdf-issue-title">#001 &nbsp;Island GFCI receptacle ungrounded &amp; proud 6mm</span>
+                    <span class="pdf-issue-status" style="color:#b81d24;">CRITICAL &middot; OPEN</span>
+                  </div>
+                  <div class="pdf-issue-sub">Trade: Electrical &middot; Assignee: VoltEdge Electric &middot; Zone: Kitchen &amp; Island &middot; Pin (0.34, 0.42)</div>
+                </div>
+
+                <div class="pdf-issue-row" data-issue-card data-trade="carpentry" data-status="progress" data-severity="major">
+                  <div class="pdf-issue-top">
+                    <span class="pdf-issue-title">#002 &nbsp;Pantry tall cabinet doors uneven 5mm reveal</span>
+                    <span class="pdf-issue-status" style="color:#b54000;">MAJOR &middot; IN PROGRESS</span>
+                  </div>
+                  <div class="pdf-issue-sub">Trade: Carpentry &middot; Assignee: Nordic Millwork Co. &middot; Zone: Kitchen &amp; Island &middot; Pin (0.18, 0.24)</div>
+                </div>
+
+                <div class="pdf-issue-row" data-issue-card data-trade="tile" data-status="check" data-severity="major">
+                  <div class="pdf-issue-top">
+                    <span class="pdf-issue-title">#003 &nbsp;Shower curb porcelain tile lippage &amp; silicone void</span>
+                    <span class="pdf-issue-status" style="color:#0d4cd3;">MAJOR &middot; TO VERIFY</span>
+                  </div>
+                  <div class="pdf-issue-sub">Trade: Tile/Floor &middot; Assignee: Artisan Stone &amp; Tile &middot; Zone: Primary En-Suite Bath &middot; Pin (0.76, 0.31)</div>
+                </div>
+
+                <div class="pdf-issue-row sev-minor" data-issue-card data-trade="hvac" data-status="verified" data-severity="minor">
+                  <div class="pdf-issue-top">
+                    <span class="pdf-issue-title">#004 &nbsp;Linear slot diffuser drywall edge gap &amp; damper rattle</span>
+                    <span class="pdf-issue-status" style="color:#096a3e;">VERIFIED RECTIFIED</span>
+                  </div>
+                  <div class="pdf-issue-sub">Trade: HVAC &middot; Assignee: Apex Climate Mechanical &middot; Before + After Verification Photos Attached</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pdf-signoff">
+              <span><strong>Inspector Sign-Off:</strong> Alex Mercer, AIA (SHA-256 Scope Verified &#10003;)</span>
+              <span><strong>Delivery:</strong> Standard PDF &mdash; recipients need zero apps installed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE FEATURES BENTO -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>ARCHITECTURAL FIELD INSTRUMENT</span>
+          <h2>Engineered for Real Job-Site Conditions.</h2>
+          <p>Every interaction is built natively in SwiftUI, SwiftData, and PDFKit for one-handed speed on ladders, in mechanical rooms, and underground.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <h3>5-Second Rapid Walk &amp; Dictation</h3>
+            <p>SitePin locks your current Floor/Zone and Trade Assignee across consecutive defects. Snap a photo, tap a quick preset or dictate hands-free with strict on-device speech recognition, and hit <strong>Save &amp; Next</strong>.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon blue" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </div>
+            <h3>Uncropped Vector Photo Markup</h3>
+            <p>Never lose wide-angle context to forced 1:1 square crops. Draw crisp arrows, circles, boxes, and numbered <code>#001</code> callouts stored as non-destructive vector layers you can adjust or undo anytime.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon emerald" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <h3>Architectural Floorplan Pin Maps</h3>
+            <p>Attach architectural plan sheets or room sketches to any zone and tap to place color-coded defect pins. Exported PDFs automatically render composite floorplan maps above each zone’s punch list.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon crimson" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            </div>
+            <h3>Scope-Bound On-Glass Signatures</h3>
+            <p>Collect Inspector and Client/Superintendent signatures right on glass. Signatures are cryptographically bound via SHA-256 to the exact scope and photo evidence reviewed at signing, plus Before &rarr; After proof photos.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon blue" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+            </div>
+            <h3>Cross-Project Action Queue &amp; Widget</h3>
+            <p>Triage Critical, Overdue, and Ready-to-Verify items across every active site from one unified queue—and glance at open and critical counts directly from the iOS Home Screen <strong>Open Issues</strong> widget.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon emerald" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </div>
+            <h3>Hardened CSV &amp; <code>.sitepin</code> AirDrop</h3>
+            <p>Export UTF-8 BOM spreadsheets hardened against formula injection for Excel and Numbers, or AirDrop atomic <code>.sitepin.json</code> project bundles offline between your pocket iPhone and desk iPad.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL SCREENSHOT GALLERY -->
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="gallery-toolbar">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="eyebrow"><span class="eyebrow-dot"></span>NATIVE iPHONE &amp; iPAD WORKSPACE</span>
+            <h2>See Every Screen Before You Step on Site.</h2>
+            <p>Tap any screenshot to inspect full-resolution details across Dark and Light field appearances.</p>
+          </div>
+
+          <div class="device-tabs" role="tablist" aria-label="Select device screenshots">
+            <button class="device-tab" type="button" role="tab" aria-selected="true" data-device-tab="iphone">iPhone (6)</button>
+            <button class="device-tab" type="button" role="tab" aria-selected="false" data-device-tab="ipad">iPad Pro (3)</button>
+          </div>
+        </div>
+
+        <div class="shots-panel" data-device-panel="iphone">
+          <div class="shots-grid-iphone">
+            <figure class="shot-card" style="margin:0;">
+              <button class="shot-btn" type="button" data-zoom-src="assets/iphone-01-walk.jpg" data-zoom-caption="01 · Project Detail — Zones, Completion Ring & Annotated Evidence">
+                <img src="assets/iphone-01-walk.jpg" width="542" height="1180" loading="lazy" alt="Walk the Site Once — Project detail view in dark mode">
+              </button>
+              <figcaption class="shot-caption">01 &middot; Project Audit &amp; Vector Evidence</figcaption>
+            </figure>
+
+            <figure class="shot-card" style="margin:0;">
+              <button class="shot-btn" type="button" data-zoom-src="assets/iphone-02-pdf.jpg" data-zoom-caption="02 · Export & Sign-Off — Master & Subcontractor Trade-Split PDFs">
+                <img src="assets/iphone-02-pdf.jpg" width="542" height="1180" loading="lazy" alt="Master and Trade-Split PDF Reports in Seconds">
+              </button>
+              <figcaption class="shot-caption">02 &middot; Master &amp; Trade-Split PDF Preview</figcaption>
+            </figure>
+
+            <figure class="shot-card" style="margin:0;">
+              <button class="shot-btn" type="button" data-zoom-src="assets/iphone-03-rapid.jpg" data-zoom-caption="03 · Rapid Site Walk — Locked Room/Trade, Uncropped Photos & Voice Dictation">
+                <img src="assets/iphone-03-rapid.jpg" width="542" height="1180" loading="lazy" alt="Rapid Walk locks room and trade automatically">
+              </button>
+              <figcaption class="shot-caption">03 &middot; 5-Second Rapid Site Walk</figcaption>
+            </figure>
+
+            <figure class="shot-card" style="margin:0;">
+              <button class="shot-btn" type="button" data-zoom-src="assets/iphone-04-dashboard.jpg" data-zoom-caption="04 · Active Site Overview — Multi-Project KPIs & Status Filters">
+                <img src="assets/iphone-04-dashboard.jpg" width="542" height="1180" loading="lazy" alt="Track Open, Critical and Verified Site Items">
+              </button>
+              <figcaption class="shot-caption">04 &middot; Portfolio &amp; Site KPI Overview</figcaption>
+            </figure>
+
+            <figure class="shot-card" style="margin:0;">
+              <button class="shot-btn" type="button" data-zoom-src="assets/iphone-05-templates.jpg" data-zoom-caption="05 · Templates — 5 Built-In Industry Checklists + Custom Templates">
+                <img src="assets/iphone-05-templates.jpg" width="542" height="1180" loading="lazy" alt="Ready for Punch Lists, Snagging and HSE Audits">
+              </button>
+              <figcaption class="shot-caption">05 &middot; Industry &amp; Custom Templates</figcaption>
+            </figure>
+
+            <figure class="shot-card" style="margin:0;">
+              <button class="shot-btn" type="button" data-zoom-src="assets/iphone-06-queue.jpg" data-zoom-caption="06 · Cross-Project Action Queue — Filter Critical & Overdue by Trade">
+                <img src="assets/iphone-06-queue.jpg" width="542" height="1180" loading="lazy" alt="Cross-project Action Queue working offline">
+              </button>
+              <figcaption class="shot-caption">06 &middot; Cross-Project Action Queue</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="shots-panel" data-device-panel="ipad" hidden>
+          <div class="shots-grid-ipad">
+            <figure class="shot-card" style="margin:0;">
+              <button class="shot-btn" type="button" data-zoom-src="assets/ipad-01-walk.jpg" data-zoom-wide="true" data-zoom-caption="iPad Pro · Wide Architectural Project Audit Workspace">
+                <img src="assets/ipad-01-walk.jpg" width="960" height="1280" loading="lazy" alt="iPad Pro Project Audit Workspace">
+              </button>
+              <figcaption class="shot-caption">iPad 01 &middot; Wide Field Audit Workspace</figcaption>
+            </figure>
+
+            <figure class="shot-card" style="margin:0;">
+              <button class="shot-btn" type="button" data-zoom-src="assets/ipad-02-pdf.jpg" data-zoom-wide="true" data-zoom-caption="iPad Pro · Live Executive PDF Preview & On-Glass Sign-Off">
+                <img src="assets/ipad-02-pdf.jpg" width="960" height="1280" loading="lazy" alt="iPad Pro Live PDF Preview and Trade Splits">
+              </button>
+              <figcaption class="shot-caption">iPad 02 &middot; Live PDF &amp; Trade-Split Sheet</figcaption>
+            </figure>
+
+            <figure class="shot-card" style="margin:0;">
+              <button class="shot-btn" type="button" data-zoom-src="assets/ipad-05-templates.jpg" data-zoom-wide="true" data-zoom-caption="iPad Pro · Industry & Custom Inspection Templates">
+                <img src="assets/ipad-05-templates.jpg" width="960" height="1280" loading="lazy" alt="iPad Pro Industry Templates Gallery">
+              </button>
+              <figcaption class="shot-caption">iPad 03 &middot; Reusable Inspection Templates</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 INDUSTRY TEMPLATES -->
+    <section class="section" id="templates">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>READY ON DAY ONE &middot; 8 LANGUAGES</span>
+          <h2>5 Built-In Industry Templates + Custom Builder.</h2>
+          <p>Launch structured zones and optional starter checks in one tap—localized natively across English (US/UK/AU), German, Spanish, French, Japanese, and Romanian.</p>
+        </div>
+
+        <div class="templates-grid">
+          <div class="template-card">
+            <div class="template-audience">Contractors &amp; Supers</div>
+            <h3>Construction Punch List</h3>
+            <p>Pre-handover closeout walk across kitchen, baths, MEP, millwork, and exterior.</p>
+          </div>
+          <div class="template-card">
+            <div class="template-audience">UK / AU Handover</div>
+            <h3>New-Build Snagging</h3>
+            <p>Room-by-room developer snag list aligned with residential handover checks.</p>
+          </div>
+          <div class="template-card">
+            <div class="template-audience">Architects &amp; PE</div>
+            <h3>Architectural Field Report</h3>
+            <p>Site observation record with drawing sheet pins, conformance notes, and sign-off.</p>
+          </div>
+          <div class="template-card">
+            <div class="template-audience">Safety &amp; HSE</div>
+            <h3>Job-Site Safety Audit</h3>
+            <p>OSHA / HSE walkthrough covering scaffolding, leading edges, temp power, and PPE.</p>
+          </div>
+          <div class="template-card">
+            <div class="template-audience">Property Managers</div>
+            <h3>Rental &amp; Unit Turnover</h3>
+            <p>Timestamped move-in / move-out baseline condition proof with tenant sign-off.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSPARENT PRICING -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>NO SEAT MINIMUMS &middot; NO CLOUD LOCK-IN</span>
+          <h2>Honest Pricing Built for Independent Pros &amp; Field Teams.</h2>
+          <p>Run a complete walkthrough on the Free Starter tier—then upgrade via flexible subscription or a one-time Lifetime License when you’re ready to scale.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-tier">Free Starter</div>
+            <div class="price-amount">$0 <span>forever</span></div>
+            <p style="color: var(--ink-secondary); font-size: 14.5px; margin: 4px 0 8px;">Everything you need to test SitePin on a live walkthrough with zero sign-up.</p>
+            <ul class="check-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Interactive Sample Project</strong> (<em>Riverside Loft Remodel</em>) with floorplan pins &amp; unlimited sample exports</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>1 Active Custom Site Project</strong> (up to 15 punch / snag items)</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>5-Second Rapid Walk</strong>, uncropped vector photo markups &amp; on-device dictation</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>1 Full Master PDF Report Export</strong> with on-glass signatures</span>
+              </li>
+            </ul>
+            <a class="btn btn-secondary" href="support.html">Read Workflow Guide</a>
+          </div>
+
+          <div class="price-card pro">
+            <div class="price-tier">SitePin Pro &middot; Full Field Suite</div>
+            <div class="price-amount">$39.99 <span>/ year (US base &middot; 7-day free trial)</span></div>
+            <p style="color: var(--ink-secondary); font-size: 14.5px; margin: 4px 0 6px;">Choose an annual plan, flexible monthly access, or pay once and own SitePin Pro forever.</p>
+
+            <div class="price-options">
+              <div class="price-mini featured">
+                <div class="price-mini-label">Annual Pro</div>
+                <div class="price-mini-val">$39.99/yr</div>
+                <div class="price-mini-note">7-day trial &middot; Family Sharing</div>
+              </div>
+              <div class="price-mini">
+                <div class="price-mini-label">Monthly Pro</div>
+                <div class="price-mini-val">$6.99/mo</div>
+                <div class="price-mini-note">Cancel anytime</div>
+              </div>
+              <div class="price-mini">
+                <div class="price-mini-label">Lifetime License</div>
+                <div class="price-mini-val">$79.99</div>
+                <div class="price-mini-note">One-time &middot; Family Sharing</div>
+              </div>
+            </div>
+
+            <ul class="check-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Unlimited Job Sites, Zones &amp; Punch Items</strong> + Unlimited PDF Exports</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>1-Tap Subcontractor Trade-Split PDFs</strong> (Electrical-only, Plumbing-only, HVAC-only…)</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Custom Company Logo Header Branding</strong> &amp; watermark-free executive reports</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Floorplan Pin Maps</strong>, Custom Reusable Templates &amp; Project Structure Cloning</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Excel/Numbers CSV Export</strong> &amp; Portable <code>.sitepin</code> iPhone &harr; iPad AirDrop Archives</span>
+              </li>
+            </ul>
+            <div style="font-size: 12.5px; color: var(--ink-secondary);">
+              Processed securely by Apple via StoreKit 2. Localized pricing shown in the App Store; introductory 7-day free trial applies to eligible Annual subscribers.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY & SUPPORT CALLOUT -->
+    <section class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;">
+          <div style="max-width: 640px;">
+            <span class="eyebrow"><span class="eyebrow-dot"></span>100% ON-DEVICE PRIVACY</span>
+            <h2 style="font-size: 24px; margin: 12px 0 8px;">Your Client Drawings &amp; Site Photos Stay on Your Device.</h2>
+            <p style="margin:0; color:var(--ink-secondary);">SitePin collects zero personal data, embeds zero analytics or ad SDKs, and stores every inspection inside your encrypted local iOS sandbox. Need help or have a feature request?</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="support.html">Support &amp; FAQ</a>
+            <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
+            <a class="btn btn-subtle" href="mailto:rustiandrei@outlook.com">Email Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SCREENSHOT LIGHTBOX MODAL -->
+  <dialog class="lightbox" id="screenshot-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <span class="lightbox-title" id="lightbox-title">SitePin App Preview</span>
+      <button class="icon-btn" id="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="assets/iphone-01-walk.jpg" alt="SitePin screenshot preview">
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <strong>SitePin: Punch List &amp; Audit</strong> (<code>AndreiR.SitePin</code>) &middot; &copy; 2026 Andrei Rusti. Built natively for iPhone &amp; iPad.
+      </div>
+      <div class="footer-links">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="support.html">Support &amp; FAQ</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>
+        <a href="mailto:rustiandrei@outlook.com">rustiandrei@outlook.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
