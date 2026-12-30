@@ -115,11 +115,11 @@
           </div>
 
           <div class="hero-stage" aria-label="SitePin iPhone interface preview">
-            <button class="stage-card" type="button" data-zoom-src="assets/iphone-01-walk.jpg" data-zoom-caption="Project Workspace — Zones, Severity Filters & Vector Evidence">
-              <img src="assets/iphone-01-walk.jpg" width="542" height="1180" alt="SitePin Project Workspace showing Riverside Loft Remodel punch list items with vector markups">
+            <button class="stage-card" type="button" data-zoom-src="Screenshots/en-US/iPhone-large/01-walk-once.jpg" data-zoom-caption="Issue #001 with a marked photo of the missing kitchen outlet cover plate.">
+              <img src="assets/iphone-01-walk.jpg" width="543" height="1180" alt="Marked outlet photo and issue details in SitePin">
             </button>
-            <button class="stage-card" type="button" data-zoom-src="assets/iphone-02-pdf.jpg" data-zoom-caption="Live PDF Report Preview — Master & 1-Tap Trade Splits with On-Glass Signatures">
-              <img src="assets/iphone-02-pdf.jpg" width="542" height="1180" alt="SitePin Export and Sign-Off screen showing live PDF report preview and trade-split filters">
+            <button class="stage-card" type="button" data-zoom-src="Screenshots/en-US/iPhone-large/02-pdf-trade-splits.jpg" data-zoom-caption="Electrical Only selected in SitePin Pro, with a separate PDF each for carpentry, plumbing, and electrical.">
+              <img src="assets/iphone-02-pdf.jpg" width="543" height="1180" alt="Electrical-only report scope with separate PDFs for carpentry, plumbing, and electrical">
             </button>
           </div>
         </div>
@@ -154,112 +154,218 @@
           <p>Click any trade filter below to see how SitePin slices a single site walk into dedicated subcontractor PDFs—complete with floorplan pin maps and scope-bound sign-off.</p>
         </div>
 
-        <div class="split-workbench">
-          <div class="split-controls">
-            <div class="filter-pills" role="group" aria-label="Filter sample report by trade">
-              <button class="pill-btn" type="button" data-trade-filter="all" aria-pressed="true">Master Report (All Trades)</button>
-              <button class="pill-btn" type="button" data-trade-filter="electrical" aria-pressed="false">&#9889; Electrical Only</button>
-              <button class="pill-btn" type="button" data-trade-filter="carpentry" aria-pressed="false">&#128296; Carpentry Only</button>
-              <button class="pill-btn" type="button" data-trade-filter="tile" aria-pressed="false">&#9638; Tile &amp; Floor Only</button>
-              <button class="pill-btn" type="button" data-trade-filter="hvac" aria-pressed="false">&#10052; HVAC Only</button>
+        <svg class="sprite" aria-hidden="true">
+          <!-- The app's site pin (SitePinMarker.swift); the styles color it and set the width of its edge. -->
+          <symbol id="pin" viewBox="0 0 100 126"><path class="pin-edge" d="M29 0H71C87 0 100 13 100 29V50C100 59 96.5 65.5 90.5 72C79 84.5 66.5 104 54 122.2Q50 128.5 46 122.2C33.5 104 21 84.5 9.5 72C3.5 65.5 0 59 0 50V29C0 13 13 0 29 0Z"/><path class="pin-fill" d="M29 0H71C87 0 100 13 100 29V50C100 59 96.5 65.5 90.5 72C79 84.5 66.5 104 54 122.2Q50 128.5 46 122.2C33.5 104 21 84.5 9.5 72C3.5 65.5 0 59 0 50V29C0 13 13 0 29 0Z"/></symbol>
+          <symbol id="icon-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6.5 2.5h11a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
+          <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M14 1.5 4 13.8h6.6L9.2 22.5 20 9.8h-6.9z"/></symbol>
+          <symbol id="icon-drop" viewBox="0 0 24 24"><path d="M12 1.8c3.4 4.5 7 8.3 7 12.7a7 7 0 0 1-14 0c0-4.4 3.6-8.2 7-12.7z"/></symbol>
+          <symbol id="icon-brush" viewBox="0 0 24 24"><path d="M21 3c1.1 1.1.9 2.5-.1 3.8l-7.3 8.5-4.9-4.9 8.5-7.3C18.5 2.1 19.9 1.9 21 3zM7.5 11.7l4.8 4.8c-.3 3.9-3.5 5.8-9.9 5 1.8-1.3 1.2-3 1.7-5.9.4-2.3 1.7-3.7 3.4-3.9z"/></symbol>
+          <symbol id="icon-fan" viewBox="0 0 24 24"><path id="fan-blade" d="M12 10.6C8.3 9.3 7.3 2 12.3 1.7c5-.2 4.4 6-.3 8.9z"/><use href="#fan-blade" transform="rotate(90 12 12)"/><use href="#fan-blade" transform="rotate(180 12 12)"/><use href="#fan-blade" transform="rotate(270 12 12)"/><circle cx="12" cy="12" r="1.5"/></symbol>
+          <symbol id="icon-hammer" viewBox="0 0 24 24"><g transform="rotate(45 12 12)"><path d="M4.5 2.5h11.2c2 0 3.3 1.2 3.9 3.3v2h-4.3v1.4H7.7V7.8H4.5z"/><rect x="9.6" y="10.4" width="4.2" height="12.6" rx="1.7"/></g></symbol>
+          <symbol id="icon-grid" viewBox="0 0 24 24"><path d="M2.5 2.5h5.3v5.3H2.5zM9.35 2.5h5.3v5.3h-5.3zM16.2 2.5h5.3v5.3h-5.3zM2.5 9.35h5.3v5.3H2.5zM9.35 9.35h5.3v5.3h-5.3zM16.2 9.35h5.3v5.3h-5.3zM2.5 16.2h5.3v5.3H2.5zM9.35 16.2h5.3v5.3h-5.3zM16.2 16.2h5.3v5.3h-5.3z"/></symbol>
+          <symbol id="icon-door" viewBox="0 0 24 24"><path d="M5 20.3V4.2c0-.9.5-1.5 1.4-1.7l7.7-1.3c.9-.1 1.5.4 1.5 1.3v20zm7.3-9.7a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z" fill-rule="evenodd"/><path d="M15.6 3.7h2.2c.7 0 1.2.5 1.2 1.2v15.4M2.5 20.9h19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+        </svg>
+        <!-- Page 1 of the PDF that the app exports, for the nine issues in the App Store screenshots. app.js applies the filters. -->
+        <div class="report-demo">
+          <div class="report-controls">
+            <div class="chips" role="group" aria-label="Filter sample report by trade">
+              <button class="chip" type="button" data-trade-filter="all" aria-pressed="true"><svg aria-hidden="true"><use href="#icon-doc"></use></svg>Master Report (All Trades)</button>
+              <button class="chip" type="button" data-trade-filter="electrical" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-bolt"></use></svg>Electrical Only</button>
+              <button class="chip" type="button" data-trade-filter="plumbing" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-drop"></use></svg>Plumbing Only</button>
+              <button class="chip" type="button" data-trade-filter="drywall" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-brush"></use></svg>Drywall/Paint Only</button>
+              <button class="chip" type="button" data-trade-filter="hvac" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-fan"></use></svg>HVAC Only</button>
+              <button class="chip" type="button" data-trade-filter="carpentry" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-hammer"></use></svg>Carpentry Only</button>
+              <button class="chip" type="button" data-trade-filter="tile" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-grid"></use></svg>Tile/Floor Only</button>
+              <button class="chip" type="button" data-trade-filter="doors" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-door"></use></svg>Doors/Glass Only</button>
             </div>
-            <label class="toggle-check" for="sim-include-verified">
-              <input type="checkbox" id="sim-include-verified" checked>
+            <label class="switch-row" for="sim-include-verified">
               <span>Include Verified / Closed Items</span>
+              <input type="checkbox" role="switch" id="sim-include-verified" checked>
             </label>
+            <p class="report-note">A standard PDF: recipients need zero apps installed.</p>
+            <p class="visually-hidden" id="sim-status" role="status"></p>
           </div>
 
-          <div class="pdf-sheet" aria-live="polite">
-            <div class="pdf-banner">
+          <article class="report-page" id="sim-report" aria-label="Sample report">
+            <header class="report-banner">
+              <p class="report-kicker" id="sim-kicker">Mercer Field Architecture &middot; Construction Punch List</p>
+              <h3>Riverside Loft Remodel &mdash; Unit 4B</h3>
+              <p>Code: RL-204 &middot; Site: 420 Riverfront Pkwy, Suite 4B &middot; Client: Harborview Developments LLC</p>
+              <p>Inspector: Alex Mercer, AIA &middot; Status: In Sub Review &middot; Generated: <span data-day="0">today</span></p>
+            </header>
+
+            <dl class="report-kpis">
+              <div><dt>Total items</dt><dd id="sim-total">9</dd></div>
+              <div><dt>Open / Action</dt><dd class="tag-action" id="sim-open">7</dd></div>
+              <div><dt>Critical open</dt><dd class="tag-critical" id="sim-critical">1</dd></div>
+              <div><dt>Verified</dt><dd class="tag-verified" id="sim-verified">22% (2)</dd></div>
+            </dl>
+
+            <section class="report-zone" id="sim-plan">
+              <h4 id="sim-plan-title">Level 4 &mdash; Floorplan (9 pins)</h4>
+              <div class="report-plan">
+                <div class="plan-sheet">
+                  <img src="assets/demo-floorplan.svg" width="1200" height="800" loading="lazy" alt="Floor plan of Level 4 with a kitchen, an en-suite bath, and an open living area">
+                  <svg class="pin pin-major map-pin" data-pin="2" style="left:18%;top:24%" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">2</text></svg>
+                  <svg class="pin pin-major map-pin" data-pin="6" style="left:57.5%;top:28.5%" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">6</text></svg>
+                  <svg class="pin pin-major map-pin" data-pin="3" style="left:76%;top:31%" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">3</text></svg>
+                  <svg class="pin pin-critical map-pin" data-pin="1" style="left:34%;top:42%" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">1</text></svg>
+                  <svg class="pin pin-verified map-pin" data-pin="7" style="left:65%;top:61%" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">7</text></svg>
+                  <svg class="pin pin-minor map-pin" data-pin="5" style="left:11.5%;top:69%" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">5</text></svg>
+                  <svg class="pin pin-minor map-pin" data-pin="9" style="left:90%;top:72%" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">9</text></svg>
+                  <svg class="pin pin-verified map-pin" data-pin="4" style="left:45.2%;top:80%" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">4</text></svg>
+                  <svg class="pin pin-observation map-pin" data-pin="8" style="left:20%;top:90%" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">8</text></svg>
+                </div>
+                <ol class="plan-legend" id="sim-legend">
+                  <li data-pin="1"><svg class="pin pin-critical" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">1</text></svg><div><span class="visually-hidden">#001</span>Kitchen island outlet missing cover plate<span class="legend-detail">Electrical &middot; VoltEdge Electric</span></div></li>
+                  <li data-pin="2"><svg class="pin pin-major" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">2</text></svg><div><span class="visually-hidden">#002</span>Pantry doors uneven, 5mm gap<span class="legend-detail">Carpentry &middot; Nordic Millwork Co.</span></div></li>
+                  <li data-pin="3"><svg class="pin pin-major" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">3</text></svg><div><span class="visually-hidden">#003</span>Shower curb tile lippage &amp; silicone void<span class="legend-detail">Tile/Floor &middot; Artisan Stone &amp; Tile</span></div></li>
+                  <li data-pin="4"><svg class="pin pin-verified" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">4</text></svg><div><span class="visually-hidden">#004</span>Slot diffuser gap &amp; damper rattle<span class="legend-detail">HVAC &middot; Apex Climate Mechanical</span></div></li>
+                  <li data-pin="5"><svg class="pin pin-minor" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">5</text></svg><div><span class="visually-hidden">#005</span>Scuffed paint beside window<span class="legend-detail">Drywall/Paint &middot; BrightCoat Painting</span></div></li>
+                  <li data-pin="6"><svg class="pin pin-major" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">6</text></svg><div><span class="visually-hidden">#006</span>Vanity drain trap drips at joint<span class="legend-detail">Plumbing &middot; Clearline Plumbing</span></div></li>
+                  <li data-pin="7"><svg class="pin pin-verified" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">7</text></svg><div><span class="visually-hidden">#007</span>Bath door latch misses strike plate<span class="legend-detail">Doors/Glass &middot; Nordic Millwork Co.</span></div></li>
+                  <li data-pin="8"><svg class="pin pin-observation" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">8</text></svg><div><span class="visually-hidden">#008</span>Scratch in oak floor at entry<span class="legend-detail">Tile/Floor &middot; Artisan Stone &amp; Tile</span></div></li>
+                  <li data-pin="9"><svg class="pin pin-minor" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">9</text></svg><div><span class="visually-hidden">#009</span>Baseboard gap behind dining table<span class="legend-detail">Carpentry &middot; Nordic Millwork Co.</span></div></li>
+                </ol>
+              </div>
+            </section>
+
+            <section class="report-zone" data-zone="Kitchen &amp; Island">
+              <h4>Level 4 &mdash; Kitchen &amp; Island (2 items)</h4>
+              <article class="report-issue" data-issue="1" data-trade="electrical" data-severity="critical" data-status="open">
+                <svg class="pin pin-critical" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">1</text></svg>
+                <div>
+                  <p class="issue-tag"><span class="tag-critical">Critical</span> &middot; Open</p>
+                  <h5>#001&ensp;Kitchen island outlet missing cover plate</h5>
+                  <p class="facts">Trade: Electrical &middot; Assignee: VoltEdge Electric</p>
+                  <p class="facts">Due: <span data-day="2">in 2 days</span> &middot; Est: $185.00</p>
+                  <p>The outlet on the north side of the island has no cover plate.</p>
+                  <p><strong>Action Required:</strong> Fit the specified matte black cover plate before handover.</p>
+                </div>
+                <figure><img src="assets/demo-001.jpg" width="520" height="390" loading="lazy" alt="Outlet without a cover plate, circled in red"><figcaption>North face of kitchen island</figcaption></figure>
+              </article>
+              <article class="report-issue" data-issue="2" data-trade="carpentry" data-severity="major" data-status="progress">
+                <svg class="pin pin-major" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">2</text></svg>
+                <div>
+                  <p class="issue-tag"><span class="tag-major">Major</span> &middot; In Progress</p>
+                  <h5>#002&ensp;Pantry doors uneven, 5mm gap</h5>
+                  <p class="facts">Trade: Carpentry &middot; Assignee: Nordic Millwork Co.</p>
+                  <p class="facts">Due: <span data-day="4">in 4 days</span> &middot; Est: $95.00</p>
+                  <p>Left walnut door sags 5mm relative to right leaf and rubs top reveal rail.</p>
+                  <p><strong>Action Required:</strong> Adjust 3-way cam hinges to uniform 3.0mm reveal and install missing soft-close bumper.</p>
+                </div>
+                <figure><img src="assets/demo-002.jpg" width="520" height="390" loading="lazy" alt="Uneven gap between two walnut doors, framed in orange"><figcaption>Center stile reveal gap 5mm vs 2mm</figcaption></figure>
+              </article>
+            </section>
+
+            <section class="report-zone" data-zone="Primary En-Suite Bath" hidden>
+              <h4>Level 4 &mdash; Primary En-Suite Bath (3 items)</h4>
+              <article class="report-issue" data-issue="3" data-trade="tile" data-severity="major" data-status="check">
+                <svg class="pin pin-major" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">3</text></svg>
+                <div>
+                  <p class="issue-tag"><span class="tag-major">Major</span> &middot; <span class="tag-check">To Verify</span></p>
+                  <h5>#003&ensp;Shower curb tile lippage &amp; silicone void</h5>
+                  <p class="facts">Trade: Tile/Floor &middot; Assignee: Artisan Stone &amp; Tile</p>
+                  <p class="facts">Due: <span data-day="3">in 3 days</span> &middot; Est: $240.00</p>
+                  <p>2.8mm lippage at mitered marble threshold corner plus 15mm gap in wet-zone silicone sealant.</p>
+                  <p><strong>Action Required:</strong> Reset threshold corner piece flush and apply continuous 100% neutral-cure sanitary silicone.</p>
+                </div>
+                <figure><img src="assets/demo-003.jpg" width="520" height="390" loading="lazy" alt="Tile corner with a gap in the silicone, circled in orange"><figcaption>Shower threshold corner lippage &amp; sealant void</figcaption></figure>
+              </article>
+              <article class="report-issue" data-issue="6" data-trade="plumbing" data-severity="major" data-status="progress">
+                <svg class="pin pin-major" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">6</text></svg>
+                <div>
+                  <p class="issue-tag"><span class="tag-major">Major</span> &middot; In Progress</p>
+                  <h5>#006&ensp;Vanity drain trap drips at joint</h5>
+                  <p class="facts">Trade: Plumbing &middot; Assignee: Clearline Plumbing</p>
+                  <p class="facts">Due: <span data-day="-1">yesterday</span> &middot; Est: $130.00</p>
+                  <p><strong>Action Required:</strong> Replace the slip-joint washer and retest for leaks.</p>
+                </div>
+                <figure><img src="assets/demo-006.jpg" width="520" height="390" loading="lazy" alt="Dripping drain trap, circled in red"><figcaption>Defect Evidence</figcaption></figure>
+              </article>
+              <article class="report-issue" data-issue="7" data-trade="doors" data-severity="minor" data-status="verified">
+                <svg class="pin pin-verified" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">7</text></svg>
+                <div>
+                  <p class="issue-tag"><span class="tag-minor">Minor</span> &middot; <span class="tag-verified">Verified</span></p>
+                  <h5>#007&ensp;Bath door latch misses strike plate</h5>
+                  <p class="facts">Trade: Doors/Glass &middot; Assignee: Nordic Millwork Co.</p>
+                  <p class="facts">Due: <span data-day="5">in 5 days</span> &middot; Est: $45.00</p>
+                  <p><strong>Resolution Note:</strong> Strike plate moved up 3mm. The latch closes cleanly.</p>
+                </div>
+                <figure><img src="assets/demo-007.jpg" width="520" height="390" loading="lazy" alt="Door strike plate, marked with an arrow"><figcaption>Defect Evidence</figcaption></figure>
+              </article>
+            </section>
+
+            <section class="report-zone" data-zone="Open Living &amp; Mech Ceiling" hidden>
+              <h4>Level 4 &mdash; Open Living &amp; Mech Ceiling (4 items)</h4>
+              <article class="report-issue has-pair" data-issue="4" data-trade="hvac" data-severity="minor" data-status="verified">
+                <svg class="pin pin-verified" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">4</text></svg>
+                <div>
+                  <p class="issue-tag"><span class="tag-minor">Minor</span> &middot; <span class="tag-verified">Verified</span></p>
+                  <h5>#004&ensp;Slot diffuser gap &amp; damper rattle</h5>
+                  <p class="facts">Trade: HVAC &middot; Assignee: Apex Climate Mechanical</p>
+                  <p class="facts">Due: <span data-day="-1">yesterday</span> &middot; Est: $120.00</p>
+                  <p>3mm shadow gap along gypsum soffit return; loose damper blade vibrating at medium fan speed.</p>
+                  <p><strong>Action Required:</strong> Skim Level-5 tape edge, prime/paint flat ceiling white, and lock balancing damper set screw.</p>
+                  <p><strong>Resolution Note:</strong> Skimmed, painted, and airflow balanced at 145 CFM. Verified silent operation.</p>
+                </div>
+                <figure><img src="assets/demo-004-before.jpg" width="520" height="390" loading="lazy" alt="Gap below a slot diffuser, marked with an arrow"><figcaption>Before: Gypsum shadow gap along slot diffuser</figcaption></figure>
+                <figure><img src="assets/demo-004-after.jpg" width="520" height="390" loading="lazy" alt="The same diffuser with the gap closed"><figcaption class="tag-verified">Verified rectified</figcaption></figure>
+              </article>
+              <article class="report-issue" data-issue="5" data-trade="drywall" data-severity="minor" data-status="open">
+                <svg class="pin pin-minor" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">5</text></svg>
+                <div>
+                  <p class="issue-tag"><span class="tag-minor">Minor</span> &middot; Open</p>
+                  <h5>#005&ensp;Scuffed paint beside window</h5>
+                  <p class="facts">Trade: Drywall/Paint &middot; Assignee: BrightCoat Painting</p>
+                  <p class="facts">Due: <span data-day="6">in 6 days</span> &middot; Est: $60.00</p>
+                  <p><strong>Action Required:</strong> Fill, sand, and repaint the wall from the corner to the window.</p>
+                </div>
+                <figure><img src="assets/demo-005.jpg" width="520" height="390" loading="lazy" alt="Scuff marks on a painted wall, circled in orange"><figcaption>Defect Evidence</figcaption></figure>
+              </article>
+              <article class="report-issue" data-issue="8" data-trade="tile" data-severity="observation" data-status="open">
+                <svg class="pin pin-observation" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">8</text></svg>
+                <div>
+                  <p class="issue-tag"><span class="tag-observation">Observation</span> &middot; Open</p>
+                  <h5>#008&ensp;Scratch in oak floor at entry</h5>
+                  <p class="facts">Trade: Tile/Floor &middot; Assignee: Artisan Stone &amp; Tile</p>
+                  <p class="facts">Due: <span data-day="9">in 9 days</span> &middot; Est: $90.00</p>
+                  <p><strong>Action Required:</strong> Buff and touch up after the final clean.</p>
+                </div>
+                <figure><img src="assets/demo-008.jpg" width="520" height="390" loading="lazy" alt="Scratch across an oak floor, circled in red"><figcaption>Defect Evidence</figcaption></figure>
+              </article>
+              <article class="report-issue" data-issue="9" data-trade="carpentry" data-severity="minor" data-status="check">
+                <svg class="pin pin-minor" viewBox="0 0 100 126" aria-hidden="true"><use href="#pin"></use><text x="50" y="68.5">9</text></svg>
+                <div>
+                  <p class="issue-tag"><span class="tag-minor">Minor</span> &middot; <span class="tag-check">To Verify</span></p>
+                  <h5>#009&ensp;Baseboard gap behind dining table</h5>
+                  <p class="facts">Trade: Carpentry &middot; Assignee: Nordic Millwork Co.</p>
+                  <p class="facts">Due: <span data-day="3">in 3 days</span> &middot; Est: $40.00</p>
+                  <p><strong>Action Required:</strong> Re-nail the baseboard and caulk the top edge.</p>
+                </div>
+                <figure><img src="assets/demo-009.jpg" width="520" height="390" loading="lazy" alt="Gap above a baseboard, marked with an arrow"><figcaption>Defect Evidence</figcaption></figure>
+              </article>
+            </section>
+
+            <p class="report-more" id="sim-more">7 more issues follow in the full report.</p>
+
+            <section class="report-signoff">
+              <h4>Inspection Certification &amp; Sign-Off</h4>
               <div>
-                <div class="pdf-banner-kicker" id="sim-banner-kicker">MERCER FIELD ARCHITECTURE &middot; MASTER EXECUTIVE PUNCH LIST</div>
-                <div class="pdf-banner-title">Riverside Loft Remodel &mdash; Unit 4B</div>
-                <div class="pdf-banner-meta">Code: RL-204 &middot; Site: 420 Riverfront Pkwy, Suite 4B &middot; Inspector: Alex Mercer, AIA</div>
+                <div class="signature"><svg viewBox="0 0 420 130" role="img" aria-label="Signature of Alex Mercer"><path d="M34 92C65 20 120 98 165 42C215 18 275 95 350 74"/><text x="42" y="112">A. Mercer AIA</text></svg></div>
+                <strong>Inspector: Alex Mercer, AIA</strong>
+                <span><span data-day="0">today</span></span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 11px; background: rgba(255,255,255,0.12); padding: 6px 10px; border-radius: 6px;">
-                PDFKit Vector Output
+              <div>
+                <div class="signature is-open"></div>
+                <strong>Acknowledged: Harborview Developments LLC</strong>
+                <span>Pending Signature</span>
               </div>
-            </div>
+            </section>
 
-            <div class="pdf-kpis">
-              <div class="pdf-kpi">
-                <div class="pdf-kpi-label">TOTAL ITEMS</div>
-                <div class="pdf-kpi-val" id="sim-kpi-total">4</div>
-              </div>
-              <div class="pdf-kpi">
-                <div class="pdf-kpi-label">OPEN / ACTION</div>
-                <div class="pdf-kpi-val" id="sim-kpi-open" style="color: #b54000;">3</div>
-              </div>
-              <div class="pdf-kpi">
-                <div class="pdf-kpi-label">CRITICAL OPEN</div>
-                <div class="pdf-kpi-val" id="sim-kpi-critical" style="color: #b81d24;">1</div>
-              </div>
-              <div class="pdf-kpi">
-                <div class="pdf-kpi-label">VERIFIED</div>
-                <div class="pdf-kpi-val" id="sim-kpi-verified" style="color: #096a3e;">25% (1)</div>
-              </div>
-            </div>
-
-            <div class="pdf-body-grid">
-              <div class="cad-map" aria-label="Annotated architectural floorplan sheet A-104">
-                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; font-weight:700; color:#475569;">
-                  <span>LEVEL 4 &mdash; FLOORPLAN PIN MAP</span>
-                  <span>SHEET A-104</span>
-                </div>
-                <div class="cad-walls">
-                  <div class="cad-room-divider"></div>
-                  <div class="cad-room-horiz"></div>
-                  <span class="cad-label" style="left: 10%; top: 52%;">KITCHEN &amp; ISLAND</span>
-                  <span class="cad-label" style="left: 61%; top: 14%;">EN-SUITE BATH</span>
-                  <span class="cad-label" style="left: 16%; bottom: 10%;">OPEN LIVING LOFT</span>
-
-                  <span class="cad-pin pin-critical" data-pin-trade="electrical" style="left: 34%; top: 42%;">#001</span>
-                  <span class="cad-pin pin-major" data-pin-trade="carpentry" style="left: 20%; top: 22%;">#002</span>
-                  <span class="cad-pin pin-major" data-pin-trade="tile" style="left: 78%; top: 36%;">#003</span>
-                </div>
-                <div style="font-size:11px; color:#526071;">Pins highlight automatically to match the exported subcontractor package.</div>
-              </div>
-
-              <div class="pdf-issues-list">
-                <div class="pdf-issue-row sev-critical" data-issue-card data-trade="electrical" data-status="open" data-severity="critical">
-                  <div class="pdf-issue-top">
-                    <span class="pdf-issue-title">#001 &nbsp;Island GFCI receptacle ungrounded &amp; proud 6mm</span>
-                    <span class="pdf-issue-status" style="color:#b81d24;">CRITICAL &middot; OPEN</span>
-                  </div>
-                  <div class="pdf-issue-sub">Trade: Electrical &middot; Assignee: VoltEdge Electric &middot; Zone: Kitchen &amp; Island &middot; Pin (0.34, 0.42)</div>
-                </div>
-
-                <div class="pdf-issue-row" data-issue-card data-trade="carpentry" data-status="progress" data-severity="major">
-                  <div class="pdf-issue-top">
-                    <span class="pdf-issue-title">#002 &nbsp;Pantry tall cabinet doors uneven 5mm reveal</span>
-                    <span class="pdf-issue-status" style="color:#b54000;">MAJOR &middot; IN PROGRESS</span>
-                  </div>
-                  <div class="pdf-issue-sub">Trade: Carpentry &middot; Assignee: Nordic Millwork Co. &middot; Zone: Kitchen &amp; Island &middot; Pin (0.18, 0.24)</div>
-                </div>
-
-                <div class="pdf-issue-row" data-issue-card data-trade="tile" data-status="check" data-severity="major">
-                  <div class="pdf-issue-top">
-                    <span class="pdf-issue-title">#003 &nbsp;Shower curb porcelain tile lippage &amp; silicone void</span>
-                    <span class="pdf-issue-status" style="color:#0d4cd3;">MAJOR &middot; TO VERIFY</span>
-                  </div>
-                  <div class="pdf-issue-sub">Trade: Tile/Floor &middot; Assignee: Artisan Stone &amp; Tile &middot; Zone: Primary En-Suite Bath &middot; Pin (0.76, 0.31)</div>
-                </div>
-
-                <div class="pdf-issue-row sev-minor" data-issue-card data-trade="hvac" data-status="verified" data-severity="minor">
-                  <div class="pdf-issue-top">
-                    <span class="pdf-issue-title">#004 &nbsp;Linear slot diffuser drywall edge gap &amp; damper rattle</span>
-                    <span class="pdf-issue-status" style="color:#096a3e;">VERIFIED RECTIFIED</span>
-                  </div>
-                  <div class="pdf-issue-sub">Trade: HVAC &middot; Assignee: Apex Climate Mechanical &middot; Before + After Verification Photos Attached</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="pdf-signoff">
-              <span><strong>Inspector Sign-Off:</strong> Alex Mercer, AIA (SHA-256 Scope Verified &#10003;)</span>
-              <span><strong>Delivery:</strong> Standard PDF &mdash; recipients need zero apps installed</span>
-            </div>
-          </div>
+            <footer class="report-footer"><span>Mercer Field Architecture</span><span>Page 1 &middot; <span data-day="0">today</span></span></footer>
+          </article>
         </div>
       </div>
     </section>
@@ -283,7 +389,7 @@
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon blue" aria-hidden="true">
+            <div class="feature-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
             </div>
             <h3>Uncropped Vector Photo Markup</h3>
@@ -291,7 +397,7 @@
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon emerald" aria-hidden="true">
+            <div class="feature-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
             </div>
             <h3>Architectural Floorplan Pin Maps</h3>
@@ -299,7 +405,7 @@
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon crimson" aria-hidden="true">
+            <div class="feature-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
             </div>
             <h3>Scope-Bound On-Glass Signatures</h3>
@@ -307,7 +413,7 @@
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon blue" aria-hidden="true">
+            <div class="feature-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
             </div>
             <h3>Cross-Project Action Queue &amp; Widget</h3>
@@ -315,7 +421,7 @@
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon emerald" aria-hidden="true">
+            <div class="feature-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             </div>
             <h3>Hardened CSV &amp; <code>.sitepin</code> AirDrop</h3>
@@ -331,58 +437,53 @@
         <div class="gallery-toolbar">
           <div class="section-header" style="margin-bottom: 0;">
             <span class="eyebrow"><span class="eyebrow-dot"></span>NATIVE iPHONE &amp; iPAD WORKSPACE</span>
-            <h2>See Every Screen Before You Step on Site.</h2>
-            <p>Tap any screenshot to inspect full-resolution details across Dark and Light field appearances.</p>
+            <h2>A site walk in six screens.</h2>
+            <p>Open a screenshot to see the field notes, marked photos, and report details at full size.</p>
           </div>
 
           <div class="device-tabs" role="tablist" aria-label="Select device screenshots">
             <button class="device-tab" type="button" role="tab" aria-selected="true" data-device-tab="iphone">iPhone (6)</button>
-            <button class="device-tab" type="button" role="tab" aria-selected="false" data-device-tab="ipad">iPad Pro (3)</button>
+            <button class="device-tab" type="button" role="tab" aria-selected="false" data-device-tab="ipad">iPad Pro (6)</button>
           </div>
         </div>
 
         <div class="shots-panel" data-device-panel="iphone">
           <div class="shots-grid-iphone">
             <figure class="shot-card" style="margin:0;">
-              <button class="shot-btn" type="button" data-zoom-src="assets/iphone-01-walk.jpg" data-zoom-caption="01 · Project Detail — Zones, Completion Ring & Annotated Evidence">
-                <img src="assets/iphone-01-walk.jpg" width="542" height="1180" loading="lazy" alt="Walk the Site Once — Project detail view in dark mode">
+              <button class="shot-btn" type="button" data-zoom-src="Screenshots/en-US/iPhone-large/01-walk-once.jpg" data-zoom-caption="Issue #001 with a marked photo of the missing kitchen outlet cover plate.">
+                <img src="assets/iphone-01-walk.jpg" width="543" height="1180" loading="lazy" alt="Issue #001 with a marked photo of the missing kitchen outlet cover plate.">
               </button>
-              <figcaption class="shot-caption">01 &middot; Project Audit &amp; Vector Evidence</figcaption>
+              <figcaption class="shot-caption">Photo markup</figcaption>
             </figure>
-
             <figure class="shot-card" style="margin:0;">
-              <button class="shot-btn" type="button" data-zoom-src="assets/iphone-02-pdf.jpg" data-zoom-caption="02 · Export & Sign-Off — Master & Subcontractor Trade-Split PDFs">
-                <img src="assets/iphone-02-pdf.jpg" width="542" height="1180" loading="lazy" alt="Master and Trade-Split PDF Reports in Seconds">
+              <button class="shot-btn" type="button" data-zoom-src="Screenshots/en-US/iPhone-large/02-pdf-trade-splits.jpg" data-zoom-caption="Electrical Only selected in SitePin Pro, with a separate PDF each for carpentry, plumbing, and electrical.">
+                <img src="assets/iphone-02-pdf.jpg" width="543" height="1180" loading="lazy" alt="Electrical Only selected in SitePin Pro, with a separate PDF each for carpentry, plumbing, and electrical.">
               </button>
-              <figcaption class="shot-caption">02 &middot; Master &amp; Trade-Split PDF Preview</figcaption>
+              <figcaption class="shot-caption">Trade-split PDFs</figcaption>
             </figure>
-
             <figure class="shot-card" style="margin:0;">
-              <button class="shot-btn" type="button" data-zoom-src="assets/iphone-03-rapid.jpg" data-zoom-caption="03 · Rapid Site Walk — Locked Room/Trade, Uncropped Photos & Voice Dictation">
-                <img src="assets/iphone-03-rapid.jpg" width="542" height="1180" loading="lazy" alt="Rapid Walk locks room and trade automatically">
+              <button class="shot-btn" type="button" data-zoom-src="Screenshots/en-US/iPhone-large/03-rapid-walk.jpg" data-zoom-caption="A filled Rapid Walk entry with the kitchen, Carpentry trade, Major severity, and Save &amp; Next action.">
+                <img src="assets/iphone-03-rapid.jpg" width="543" height="1180" loading="lazy" alt="A filled Rapid Walk entry with the kitchen, Carpentry trade, Major severity, and Save &amp; Next action.">
               </button>
-              <figcaption class="shot-caption">03 &middot; 5-Second Rapid Site Walk</figcaption>
+              <figcaption class="shot-caption">Rapid Walk</figcaption>
             </figure>
-
             <figure class="shot-card" style="margin:0;">
-              <button class="shot-btn" type="button" data-zoom-src="assets/iphone-04-dashboard.jpg" data-zoom-caption="04 · Active Site Overview — Multi-Project KPIs & Status Filters">
-                <img src="assets/iphone-04-dashboard.jpg" width="542" height="1180" loading="lazy" alt="Track Open, Critical and Verified Site Items">
+              <button class="shot-btn" type="button" data-zoom-src="Screenshots/en-US/iPhone-large/04-floorplan-pins.jpg" data-zoom-caption="Floor plan with nine numbered pins in their severity colors and the matching list of issues.">
+                <img src="assets/iphone-04-floorplan.jpg" width="543" height="1180" loading="lazy" alt="Floor plan with nine numbered pins in their severity colors and the matching list of issues.">
               </button>
-              <figcaption class="shot-caption">04 &middot; Portfolio &amp; Site KPI Overview</figcaption>
+              <figcaption class="shot-caption">Floor-plan pins</figcaption>
             </figure>
-
             <figure class="shot-card" style="margin:0;">
-              <button class="shot-btn" type="button" data-zoom-src="assets/iphone-05-templates.jpg" data-zoom-caption="05 · Templates — 5 Built-In Industry Checklists + Custom Templates">
-                <img src="assets/iphone-05-templates.jpg" width="542" height="1180" loading="lazy" alt="Ready for Punch Lists, Snagging and HSE Audits">
+              <button class="shot-btn" type="button" data-zoom-src="Screenshots/en-US/iPhone-large/05-templates.jpg" data-zoom-caption="Built-in inspection templates for construction punch lists, home snagging, and other site walks.">
+                <img src="assets/iphone-05-templates.jpg" width="543" height="1180" loading="lazy" alt="Built-in inspection templates for construction punch lists, home snagging, and other site walks.">
               </button>
-              <figcaption class="shot-caption">05 &middot; Industry &amp; Custom Templates</figcaption>
+              <figcaption class="shot-caption">Inspection templates</figcaption>
             </figure>
-
             <figure class="shot-card" style="margin:0;">
-              <button class="shot-btn" type="button" data-zoom-src="assets/iphone-06-queue.jpg" data-zoom-caption="06 · Cross-Project Action Queue — Filter Critical & Overdue by Trade">
-                <img src="assets/iphone-06-queue.jpg" width="542" height="1180" loading="lazy" alt="Cross-project Action Queue working offline">
+              <button class="shot-btn" type="button" data-zoom-src="Screenshots/en-US/iPhone-large/06-action-queue.jpg" data-zoom-caption="Open issues across trades in the Action Queue, in dark mode with counts for critical, overdue, and to-verify items.">
+                <img src="assets/iphone-06-queue.jpg" width="543" height="1180" loading="lazy" alt="Open issues across trades in the Action Queue, in dark mode with counts for critical, overdue, and to-verify items.">
               </button>
-              <figcaption class="shot-caption">06 &middot; Cross-Project Action Queue</figcaption>
+              <figcaption class="shot-caption">Action Queue</figcaption>
             </figure>
           </div>
         </div>
@@ -390,24 +491,40 @@
         <div class="shots-panel" data-device-panel="ipad" hidden>
           <div class="shots-grid-ipad">
             <figure class="shot-card" style="margin:0;">
-              <button class="shot-btn" type="button" data-zoom-src="assets/ipad-01-walk.jpg" data-zoom-wide="true" data-zoom-caption="iPad Pro · Wide Architectural Project Audit Workspace">
-                <img src="assets/ipad-01-walk.jpg" width="960" height="1280" loading="lazy" alt="iPad Pro Project Audit Workspace">
+              <button class="shot-btn" type="button" data-zoom-src="Screenshots/en-US/iPad/01-walk-once.jpg" data-zoom-wide="true" data-zoom-caption="Issue #001 with a marked photo of the missing kitchen outlet cover plate.">
+                <img src="assets/ipad-01-walk.jpg" width="960" height="1280" loading="lazy" alt="Issue #001 with a marked photo of the missing kitchen outlet cover plate.">
               </button>
-              <figcaption class="shot-caption">iPad 01 &middot; Wide Field Audit Workspace</figcaption>
+              <figcaption class="shot-caption">Photo markup</figcaption>
             </figure>
-
             <figure class="shot-card" style="margin:0;">
-              <button class="shot-btn" type="button" data-zoom-src="assets/ipad-02-pdf.jpg" data-zoom-wide="true" data-zoom-caption="iPad Pro · Live Executive PDF Preview & On-Glass Sign-Off">
-                <img src="assets/ipad-02-pdf.jpg" width="960" height="1280" loading="lazy" alt="iPad Pro Live PDF Preview and Trade Splits">
+              <button class="shot-btn" type="button" data-zoom-src="Screenshots/en-US/iPad/02-pdf-trade-splits.jpg" data-zoom-wide="true" data-zoom-caption="Electrical Only selected in SitePin Pro, with a separate PDF each for carpentry, plumbing, and electrical.">
+                <img src="assets/ipad-02-pdf.jpg" width="960" height="1280" loading="lazy" alt="Electrical Only selected in SitePin Pro, with a separate PDF each for carpentry, plumbing, and electrical.">
               </button>
-              <figcaption class="shot-caption">iPad 02 &middot; Live PDF &amp; Trade-Split Sheet</figcaption>
+              <figcaption class="shot-caption">Trade-split PDFs</figcaption>
             </figure>
-
             <figure class="shot-card" style="margin:0;">
-              <button class="shot-btn" type="button" data-zoom-src="assets/ipad-05-templates.jpg" data-zoom-wide="true" data-zoom-caption="iPad Pro · Industry & Custom Inspection Templates">
-                <img src="assets/ipad-05-templates.jpg" width="960" height="1280" loading="lazy" alt="iPad Pro Industry Templates Gallery">
+              <button class="shot-btn" type="button" data-zoom-src="Screenshots/en-US/iPad/03-rapid-walk.jpg" data-zoom-wide="true" data-zoom-caption="A filled Rapid Walk entry with the kitchen, Carpentry trade, Major severity, and Save &amp; Next action.">
+                <img src="assets/ipad-03-rapid.jpg" width="960" height="1280" loading="lazy" alt="A filled Rapid Walk entry with the kitchen, Carpentry trade, Major severity, and Save &amp; Next action.">
               </button>
-              <figcaption class="shot-caption">iPad 03 &middot; Reusable Inspection Templates</figcaption>
+              <figcaption class="shot-caption">Rapid Walk</figcaption>
+            </figure>
+            <figure class="shot-card" style="margin:0;">
+              <button class="shot-btn" type="button" data-zoom-src="Screenshots/en-US/iPad/04-floorplan-pins.jpg" data-zoom-wide="true" data-zoom-caption="Floor plan with nine numbered pins in their severity colors, with pin 1 linked to its marked photo.">
+                <img src="assets/ipad-04-floorplan.jpg" width="960" height="1280" loading="lazy" alt="Floor plan with nine numbered pins in their severity colors, with pin 1 linked to its marked photo.">
+              </button>
+              <figcaption class="shot-caption">Floor-plan pins</figcaption>
+            </figure>
+            <figure class="shot-card" style="margin:0;">
+              <button class="shot-btn" type="button" data-zoom-src="Screenshots/en-US/iPad/05-templates.jpg" data-zoom-wide="true" data-zoom-caption="Built-in inspection templates, with the three starter checks that the Construction Punch List adds.">
+                <img src="assets/ipad-05-templates.jpg" width="960" height="1280" loading="lazy" alt="Built-in inspection templates, with the three starter checks that the Construction Punch List adds.">
+              </button>
+              <figcaption class="shot-caption">Inspection templates</figcaption>
+            </figure>
+            <figure class="shot-card" style="margin:0;">
+              <button class="shot-btn" type="button" data-zoom-src="Screenshots/en-US/iPad/06-action-queue.jpg" data-zoom-wide="true" data-zoom-caption="The iPad Action Queue in dark mode, with counts for open, critical, overdue, and to-verify issues.">
+                <img src="assets/ipad-06-queue.jpg" width="960" height="1280" loading="lazy" alt="The iPad Action Queue in dark mode, with counts for open, critical, overdue, and to-verify issues.">
+              </button>
+              <figcaption class="shot-caption">Action Queue</figcaption>
             </figure>
           </div>
         </div>
